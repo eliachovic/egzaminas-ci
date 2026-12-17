@@ -9,5 +9,17 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - name: Failo patikros
-        run: ./testai.sh
+        run: bash testai.sh
         working-directory: failai
+  kainos-testai:
+   runs-on: ubuntu-latest
+   steps:
+    - uses: actions/checkout@v6
+    - name: Kaino patikros
+      run: bash kainos-testas.sh
+      working-directory: failai
+  diegimas:
+   needs: [bash-testai, kainos-testai] 
+   runs-on: ubuntu-latest
+   steps:
+    - run: echo "Diegimas atliktas"
