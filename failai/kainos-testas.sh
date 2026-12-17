@@ -2,6 +2,13 @@
 
 S=./kaina.sh
 FAIL=0
+kodas=0
+./kaina.sh 2>/dev/null || kodas=$?
+if [[ "$kodas" -ne 2 ]]; then
+ echo "Klaida: Naudojimas "
+ ((FAIL++))
+fi
+
 OUT=$(bash "$S" 0)
 if [[ "$OUT" -ne 0 ]]; then
  echo "Klaida: $S 0"
